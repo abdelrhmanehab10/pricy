@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { Outlet, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import "@/styles/globals.css";
+import { DirectionProvider } from "@/components/ui/direction";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -18,6 +20,7 @@ export const Route = createRootRoute({
     ],
   }),
   component: RootComponent,
+  notFoundComponent: () => <h1>Not found!</h1>,
 });
 
 function RootComponent() {
@@ -28,14 +31,24 @@ function RootComponent() {
   );
 }
 
+const queryClient = new QueryClient();
+
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="ar" dir="rtl">
       <head>
         <HeadContent />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+          rel="stylesheet"
+        ></link>
       </head>
       <body>
-        {children}
+        <QueryClientProvider client={queryClient}>
+          <DirectionProvider direction="rtl">{children}</DirectionProvider>
+        </QueryClientProvider>
         <Scripts />
       </body>
     </html>
